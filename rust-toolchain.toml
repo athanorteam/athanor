@@ -1,0 +1,6 @@
+[toolchain]
+# 1.98.1 for running the tests (LiteSVM + Agave 4.4 need Rust 1.98). The program on Solana
+# is compiled with the Solana tools (platform-tools v1.54, rustc 1.95), not with this compiler.
+channel = "1.98.1"
+components = ["rustfmt","clippy"]
+profile = "minimal"

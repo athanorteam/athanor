@@ -1,0 +1,20 @@
+[workspace]
+members = ["programs/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+# the minimum Rust version: the Solana compiler (platform-tools v1.54) is rustc 1.95
+rust-version = "1.89.0"
+
+# overflow-checks stays ON in release too: this is financial code, and a silent
+# overflow would mean money lost from the vault.
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

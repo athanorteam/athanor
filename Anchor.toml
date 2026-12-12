@@ -1,0 +1,29 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+athanor = "9hgTXnMSPRB7bYkfvK3UxRFeSX1kgGXNHSLh47CPpLa9"
+athanor_house = "FB9DEcHNKVSBT1ep771qWA68wVcz2iW55pyznd8dbnHY"
+
+[programs.mainnet]
+athanor = "3Rh4mTiG9ihVsy9tFjGPqh4wNrJ2QTjQ8hXwM8qmuCT9"
+athanor_house = "wyuGAnM4uLh8TcXU2tMPmmZkBKSJJGGPkzXvge8Ffvs"
+
+[programs.localnet]
+athanor = "9hgTXnMSPRB7bYkfvK3UxRFeSX1kgGXNHSLh47CPpLa9"
+athanor_house = "FB9DEcHNKVSBT1ep771qWA68wVcz2iW55pyznd8dbnHY"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

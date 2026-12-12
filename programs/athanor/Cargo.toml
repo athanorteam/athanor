@@ -1,0 +1,60 @@
+[package]
+name = "athanor"
+version = "0.1.0"
+description = "Athanor - the INGOT bonding curve in USDC on Solana"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "athanor"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+# the mainnet build: `initialize` takes only the addresses written in the code (see lib.rs)
+mainnet = []
+
+[dependencies]
+# The same version as the Anchor CLI (`anchor --version`).
+anchor-lang = "1.2.2"
+# The program uses classic SPL Token only (INGOT and USDC are standard SPL tokens). The default
+# features stay on because Anchor's `init` constraints for mints and token accounts reference the
+# Token-2022 interface and its extensions; none of them is used. Both crates stay on Anchor's
+# default Solana v3 cohort (the v4 cohort needs a newer test runtime that needs Rust 1.98).
+anchor-spl = "1.2.2"
+# SHA-256 for the codes (the Solana syscall on-chain, sha2 off-chain), same Solana v3 cohort as Anchor.
+solana-sha256-hasher = "3"
+uint = { version = "0.9.5", default-features = false }
+
+[dev-dependencies]
+# Tests in Rust, in-process, without a validator. LiteSVM 0.18 (Agave 4.4, Rust 1.98). It uses the Solana v4
+# address types and the program the v3 ones (Anchor's default): the tests convert through bytes.
+litesvm = "0.18.2"
+solana-account = "4"
+solana-address = "2"
+solana-instruction = "3"
+solana-keypair = "3"
+solana-message = "4"
+solana-signer = "3"
+solana-transaction = "4"
+solana-clock = "3"
+# The RPC client for the scenario on a real local validator (ignored by default).
+solana-rpc-client = "4"
+solana-commitment-config = "3"
+# Property tests for the financial logic.
+proptest = "1"
+# The house shares (tests/test_athanor_house.rs): the curve with its house set to that program's PDA.
+athanor_house = { path = "../athanor_house", features = ["no-entrypoint"] }
+# Plan B and Jupiter (tests/test_cpi.rs): a test-only program that calls the curve from another program.
+cpi_probe = { path = "../cpi_probe", features = ["no-entrypoint"] }
+base64 = "0.22"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
